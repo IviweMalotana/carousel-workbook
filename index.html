@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iviwe Malotana — The Carousel Shelf · MyLittleBA · Sales Assist · BeDifferentPackaging</title>
+<meta name="description" content="Post-ready launch carousels for products I built: MyLittleBA's 14-slide mobile walkthrough, Sales Assist's 9-slide live-coaching deck, and BeDifferentPackaging's five brand-creation TikTok carousels plus the mobile flow strips behind them.">
+<style>
+/* self-hosted fonts — no network needed to load this page */
+@font-face{font-family:"Archivo Black";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/archivo-black-normal-400.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/dm-sans-normal-300.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/fraunces-normal-400_700.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/fraunces-italic-400_700.woff2) format("woff2")}
+</style>
+<style>
+:root{
+  --ink:#16120E; --cocoa:#241B14; --cream:#FFF9EC; --butter:#F3D27A; --blue:#CFE0F3; --rust:#C25B3C;
+  --muted:#6E6153; --muted-d:#B9AD9D; --line:rgba(22,18,14,.18); --line-d:rgba(255,249,236,.16);
+  --display:"Archivo Black",Impact,"Arial Black",sans-serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--ink);color:var(--cream);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--butter);color:var(--ink)}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;background:rgba(22,18,14,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-d)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.brand{font-family:var(--display);font-size:13px;letter-spacing:-.01em;letter-spacing:.02em}
+.nav-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.nav-links a{color:#D8D0C5;transition:color .15s}
+.nav-links a:hover{color:var(--butter)}
+.nav-links a.ext{color:var(--butter)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);padding:84px 0 64px;border-bottom:1px solid var(--line-d)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--butter)}
+.hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(58px,10.4vw,148px);line-height:.84;letter-spacing:-.055em;margin:16px 0 26px;max-width:1080px}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:lowercase;letter-spacing:-.035em;color:var(--butter);display:inline-block;padding-right:.05em}
+.hero-sub{max-width:640px;font-size:17px;line-height:1.6;color:#D3C9BC}
+.hero-sub b{color:var(--cream);font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em;border:1px solid transparent;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-butter{background:var(--butter);color:var(--ink)}
+.btn-butter:hover{background:var(--cream)}
+.btn-ghost{border-color:var(--line-d);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--butter);color:var(--butter)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:46px;padding-top:26px;border-top:1px solid var(--line-d)}
+.hero-stats b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:.9;letter-spacing:-.04em;color:var(--butter)}
+.hero-stats span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-d);margin-top:8px;line-height:1.4}
+
+/* ---------- sections ---------- */
+.collection{padding:86px 0 74px}
+.collection-mlba{background:var(--cream);color:var(--ink)}
+.collection-sa{background:var(--blue);color:var(--ink)}
+.collection-sa .stage-wrap{background:var(--cocoa);border:1px solid rgba(255,249,236,.1)}
+.collection-sa .open-btn{color:var(--rust)}
+.collection-sa .strip{scrollbar-color:rgba(22,18,14,.28) transparent}
+.collection-bdp{background:var(--ink);color:var(--cream);border-top:1px solid var(--line-d)}
+.collection-cf{background:var(--butter);color:var(--ink)}
+.collection-cf .stage-wrap{background:var(--cocoa);border:1px solid rgba(255,249,236,.1)}
+.collection-cf .open-btn{color:var(--rust)}
+.collection-cf .strip{scrollbar-color:rgba(22,18,14,.28) transparent}
+.collection-cf .col-desc p{color:#54462F}
+.collection-cf .chips span{border-color:rgba(22,18,14,.3);color:var(--ink)}
+.collection-cf .hint{color:#54462F}
+.collection-cf .side-note{border-color:var(--line);color:var(--muted)}
+
+/* case-file deck chips (on butter) */
+.cf-controls{margin-bottom:26px}
+.cf-decks{display:flex;gap:8px;flex-wrap:wrap}
+.cf-chip{display:inline-flex;align-items:baseline;gap:9px;border:1px solid rgba(22,18,14,.26);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.cf-chip b{font-family:var(--display);font-weight:400;font-size:11px;letter-spacing:.02em;color:var(--rust)}
+.cf-chip:hover{border-color:var(--ink)}
+.cf-chip.on{background:var(--ink);color:var(--butter);border-color:var(--ink)}
+.cf-chip.on b{color:var(--butter)}
+.cf-blurb{font-size:13.5px;color:#54462F;margin-top:12px;line-height:1.5}
+.cf-blurb b{color:var(--ink);font-weight:700}
+
+/* case files are 4:5, not 9:16 */
+#viewer-cf .slide-frame{aspect-ratio:4/5;height:640px}
+#viewer-cf .thumb{width:96px}
+#viewer-cf .thumb img{aspect-ratio:4/5}
+.col-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:54px;align-items:end;margin-bottom:38px}
+.col-head > div{min-width:0}
+.collection-bdp .col-head{grid-template-columns:1fr;gap:14px;align-items:start}
+.collection-bdp .col-title{font-size:clamp(25px,6.9vw,74px);margin-bottom:8px}
+.collection-bdp .col-desc p{max-width:780px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--rust)}
+.collection-bdp .eyebrow{color:var(--butter)}
+.col-title{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,6.2vw,86px);line-height:.86;letter-spacing:-.05em;margin:10px 0 14px}
+.collection-bdp .col-title{color:var(--butter)}
+.tagline{font-family:var(--serif);font-size:clamp(21px,2.3vw,29px);line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.tagline em{font-style:italic;color:var(--rust)}
+.collection-bdp .tagline{color:var(--cream)}
+.collection-bdp .tagline em{color:var(--butter)}
+.col-desc p{font-size:15.5px;line-height:1.62;color:var(--muted)}
+.collection-bdp .col-desc p{color:#CFC5B8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.collection-bdp .chips span{border-color:rgba(255,249,236,.24);color:#E7DFD2}
+
+/* ---------- BDP controls ---------- */
+.bdp-controls{margin-bottom:26px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{display:flex;flex-direction:column;gap:3px;text-align:left;background:transparent;border:1px solid rgba(255,249,236,.24);color:#D8D0C5;padding:12px 18px;border-radius:14px;cursor:pointer;font-size:14px;font-weight:700;transition:.15s}
+.tab small{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;opacity:.62}
+.tab:hover{border-color:var(--butter);color:var(--butter)}
+.tab.on{background:var(--butter);border-color:var(--butter);color:var(--ink)}
+.tab.on small{opacity:.7}
+.brands{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.brand-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,249,236,.2);background:transparent;color:var(--cream);border-radius:999px;padding:8px 15px 8px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.brand-chip i{display:block;width:10px;height:10px;border-radius:50%}
+.brand-chip:hover{border-color:var(--cream)}
+.brand-chip.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.brand-blurb{font-size:13.5px;color:var(--muted-d);margin-top:12px;line-height:1.5}
+.brand-blurb b{color:var(--butter);font-weight:700}
+
+/* ---------- viewer ---------- */
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-areas:"stage side" "strip strip";gap:24px 44px;outline:none;min-width:0}
+.viewer > *{min-width:0}
+.stage-wrap{grid-area:stage;position:relative;border-radius:28px;min-height:672px;display:flex;align-items:center;justify-content:center;padding:34px 76px}
+.collection-mlba .stage-wrap{background:var(--cocoa);border:1px solid rgba(255,249,236,.1)}
+.collection-bdp .stage-wrap{background:#1F1812;border:1px solid var(--line-d)}
+.slide-frame{position:relative;height:604px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 26px 60px rgba(0,0,0,.42);transition:opacity .18s}
+.slide-frame img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.slide-frame.swap img{opacity:0}
+.slide-frame img{transition:opacity .18s}
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,249,236,.3);background:rgba(22,18,14,.72);color:var(--cream);font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.15s;z-index:3;padding-bottom:3px}
+.nav-btn:hover{background:var(--butter);color:var(--ink);border-color:var(--butter)}
+.nav-btn.prev{left:24px}
+.nav-btn.next{right:24px}
+
+.side{grid-area:side;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.count{font-family:var(--display);font-weight:400;font-size:46px;line-height:1;letter-spacing:-.03em}
+.count small{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:10px}
+.collection-bdp .count small{color:var(--muted-d)}
+.cap-title{font-family:var(--serif);font-weight:600;font-size:33px;line-height:1.1;letter-spacing:-.015em;margin-top:18px}
+.cap-sub{font-size:15px;line-height:1.55;color:var(--muted);margin-top:10px}
+.collection-bdp .cap-sub{color:var(--muted-d)}
+.open-btn{margin-top:22px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:4px;background:none;border-top:0;border-left:0;border-right:0;color:inherit;cursor:pointer}
+.collection-mlba .open-btn{color:var(--rust)}
+.collection-bdp .open-btn{color:var(--butter)}
+.open-btn:hover{opacity:.75}
+.side-note{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:.02em}
+.collection-bdp .side-note{border-color:var(--line-d);color:var(--muted-d)}
+
+.strip{grid-area:strip;display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,249,236,.3) transparent}
+.collection-mlba .strip{scrollbar-color:rgba(22,18,14,.28) transparent}
+.thumb{flex:0 0 auto;width:76px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#000;cursor:pointer;position:relative;padding:0;opacity:.55;transition:opacity .15s,border-color .15s,transform .15s}
+.collection-bdp .thumb{width:86px}
+.thumb img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top center;display:block}
+.thumb:hover{opacity:.9;transform:translateY(-2px)}
+.thumb.on{opacity:1;border-color:var(--butter);box-shadow:0 0 0 1px var(--butter)}
+.thumb .tn{position:absolute;left:5px;bottom:5px;background:rgba(22,18,14,.82);color:var(--cream);font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:2px 5px;border-radius:4px;line-height:1.3}
+.hint{font-size:12px;letter-spacing:.04em;color:var(--muted);margin-top:12px}
+.collection-bdp .hint{color:var(--muted-d)}
+
+/* ---------- downloads ---------- */
+.downloads-band{background:var(--ink);padding:0 0 72px;border-top:1px solid var(--line-d)}
+.downloads-band .download-bar{margin-top:40px}
+.download-bar{border:1px solid var(--line-d);border-radius:22px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:#1B1510}
+.download-bar b{display:block;font-size:15px;font-weight:700}
+.download-bar span{display:block;font-size:12.5px;color:var(--muted-d);margin-top:4px}
+.dl-links{display:flex;gap:10px;flex-wrap:wrap}
+.dl-links a{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,249,236,.25);border-radius:999px;padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cream);transition:.15s}
+.dl-links a:hover{background:var(--butter);border-color:var(--butter);color:var(--ink)}
+
+/* ---------- footer ---------- */
+.foot{background:#0F0C09;color:#8C7F6F;padding:30px 0 34px;font-size:12px;border-top:1px solid var(--line-d)}
+.foot-in{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+.foot a:hover{color:var(--cream)}
+.foot .fl{display:flex;gap:18px;flex-wrap:wrap}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(11,8,6,.96);display:none;align-items:center;justify-content:center;padding:64px 96px 90px}
+.lb.open{display:flex}
+.lb-img{max-height:calc(100vh - 160px);max-width:min(92vw,860px);width:auto;height:auto;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 26px;color:var(--cream);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.lb-top .who{color:var(--butter)}
+.lb-close{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,249,236,.32);background:transparent;color:var(--cream);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb-close:hover{background:var(--butter);color:var(--ink);border-color:var(--butter)}
+.lb-cap{position:absolute;left:0;right:0;bottom:20px;text-align:center;padding:0 24px;color:var(--cream)}
+.lb-cap b{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.01em}
+.lb-cap span{display:block;font-size:13px;color:var(--muted-d);margin-top:4px}
+.lb .nav-btn.prev{left:26px}
+.lb .nav-btn.next{right:26px}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .col-head{grid-template-columns:1fr;gap:22px;align-items:start}
+  .viewer{grid-template-columns:1fr;grid-template-areas:"stage" "side" "strip";gap:22px}
+  .stage-wrap{min-height:0;padding:26px 66px}
+  .slide-frame{height:min(66vh,560px)}
+  .side{padding:0 2px}
+  .side-note{margin-top:18px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{width:min(100% - 32px,1180px)}
+  .nav-in{gap:10px;font-size:10px}
+  .brand{font-size:12px;white-space:nowrap}
+  .nav-links{gap:14px;font-size:10px}
+  .nav-links a.hide-sm{display:none}
+  .hero{padding:56px 0 46px}
+  .collection{padding:60px 0 52px}
+  .stage-wrap{padding:22px 44px;border-radius:22px}
+  .slide-frame{height:min(58vh,420px);border-radius:12px}
+  #viewer-cf .stage-wrap{padding:22px 36px}
+  #viewer-cf .slide-frame{height:min(42vh,330px)}
+  .nav-btn{width:42px;height:42px;font-size:17px}
+  .nav-btn.prev{left:10px}
+  .nav-btn.next{right:10px}
+  .cap-title{font-size:26px}
+  .count{font-size:36px}
+  .lb{padding:64px 14px 100px}
+  .lb .nav-btn.prev{left:10px}
+  .lb .nav-btn.next{right:10px}
+  .download-bar{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">IVIWE MALOTANA</a>
+    <div class="nav-links">
+      <a href="#mylittleba">MyLittleBA</a>
+      <a href="#sales-assist">Sales Assist</a>
+      <a href="#bdp">BeDifferentPackaging</a>
+      <a href="#case-files">Case Files</a>
+      <a href="#downloads" class="hide-sm">Downloads</a>
+      <a class="ext hide-sm" href="#downloads">Downloads</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">Product showcase · launch carousels</div>
+    <h1>The carousel <em>shelf.</em></h1>
+    <p class="hero-sub">Post-ready carousels: three product launches and the resume Case Files. Four collections, <b>131 frames</b> — MyLittleBA, Sales Assist, BeDifferentPackaging's brand-creation carousels plus its mobile flow strips, and seven project case files told in four slides each.</p>
+    <div class="hero-actions">
+      <a class="btn btn-butter" href="#mylittleba">MyLittleBA · 14 ↓</a>
+      <a class="btn btn-butter" href="#sales-assist">Sales Assist · 9 ↓</a>
+      <a class="btn btn-butter" href="#bdp">BeDifferentPackaging · 80 ↓</a>
+      <a class="btn btn-butter" href="#case-files">Case Files · 28 ↓</a>
+      <a class="btn btn-ghost" href="#downloads">Download zips</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>131</b><span>frames, ready to post</span></div>
+      <div><b>04</b><span>collections</span></div>
+      <div><b>9:16 · 4:5</b><span>1080 × 1920, 1080 × 1350 &amp; 750 × 1334</span></div>
+      <div><b>05</b><span>download-ready zips</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= MYLITTLEBA ================= -->
+<section class="collection collection-mlba" id="mylittleba">
+  <div class="wrap">
+    <div class="col-head">
+      <div>
+        <div class="eyebrow">01 — Product one</div>
+        <h2 class="col-title">MyLittleBA</h2>
+        <p class="tagline">Your senior BA, <em>on tap.</em></p>
+      </div>
+      <div class="col-desc">
+        <p>Type one sentence and MyLittleBA runs the discovery, keeps a living baseline of your code and design, and hands you a complete change pack in chat — user stories, code changes, and design changes with a clickable prototype, so you see and try the change before anyone builds it.</p>
+        <div class="chips"><span>Senior BA, on tap</span><span>Mobile web app</span><span>Design → prototype</span><span>14 slides</span><span>1080 × 1920 PNG</span></div>
+      </div>
+    </div>
+    <div class="viewer" id="viewer-mlba" tabindex="0" aria-label="MyLittleBA carousel viewer"></div>
+    <p class="hint">Click the slide to open full size · use ← → to step through · thumbnails jump straight to a frame</p>
+  </div>
+</section>
+
+<!-- ================= SALES ASSIST ================= -->
+<section class="collection collection-sa" id="sales-assist">
+  <div class="wrap">
+    <div class="col-head">
+      <div>
+        <div class="eyebrow">02 — Product two</div>
+        <h2 class="col-title">Sales Assist</h2>
+        <p class="tagline">Know what to say next, <em>live.</em></p>
+      </div>
+      <div class="col-desc">
+        <p>whatsmynextline listens to a sales call, finds the answer in the company's own pricing, objection and product files, and shows the rep one grounded line to say while the client is still talking. Built and shipped as a live mobile-first product: workspace, call room, calls &amp; Q&amp;A, documents and coaching playbook.</p>
+        <div class="chips"><span>Live sales coaching</span><span>whatsmynextline</span><span>9 slides</span><span>1080 × 1920 PNG</span></div>
+      </div>
+    </div>
+    <div class="viewer" id="viewer-sa" tabindex="0" aria-label="Sales Assist carousel viewer"></div>
+    <p class="hint">Click the slide to open full size · use ← → to step through · thumbnails jump straight to a frame</p>
+  </div>
+</section>
+
+<!-- ================= BDP ================= -->
+<section class="collection collection-bdp" id="bdp">
+  <div class="wrap">
+    <div class="col-head">
+      <div>
+        <div class="eyebrow">03 — Product three</div>
+        <h2 class="col-title">BeDifferentPackaging</h2>
+        <p class="tagline">Brand creation from <em>one prompt.</em></p>
+      </div>
+      <div class="col-desc">
+        <p>Help Me Build turns a brief and a reference photo into a finished private-label brand: catalogue picks, customisation, a generated product preview, cart and checkout. Five brands went through it live — each one ships as an eight-slide TikTok carousel and an eight-screen mobile flow strip.</p>
+        <div class="chips"><span>Help Me Build</span><span>5 brands</span><span>40 TikTok slides</span><span>40 mobile screens</span></div>
+      </div>
+    </div>
+
+    <div class="bdp-controls">
+      <div class="tabs" role="tablist" aria-label="BeDifferentPackaging carousel format">
+        <button class="tab on" data-mode="tiktok" role="tab" aria-selected="true">TikTok carousels<small>5 brands × 8 slides · 1080 × 1920</small></button>
+        <button class="tab" data-mode="mobile" role="tab" aria-selected="false">Mobile flow strips<small>5 brands × 8 screens · 750 × 1334</small></button>
+      </div>
+      <div class="brands" id="brands" aria-label="Brand"></div>
+      <p class="brand-blurb" id="brand-blurb"></p>
+    </div>
+
+    <div class="viewer" id="viewer-bdp" tabindex="0" aria-label="BeDifferentPackaging carousel viewer"></div>
+    <p class="hint" id="bdp-hint">Click the slide to open full size · use ← → to step through · switch format or brand above</p>
+  </div>
+</section>
+
+<!-- ================= CASE FILES (resume work) ================= -->
+<section class="collection collection-cf" id="case-files">
+  <div class="wrap">
+    <div class="col-head">
+      <div>
+        <div class="eyebrow">04 — The resume work</div>
+        <h2 class="col-title">The Case Files</h2>
+        <p class="tagline">Seven projects. <em>Four slides each.</em></p>
+      </div>
+      <div class="col-desc">
+        <p>The work on my resume, told the way that matters: the problem, the manual way it was done before, what I built, and the number it moved. Seven projects across bOnline, 1Nebula, Dixon AI and consulting — four frames each at 1080 × 1350.</p>
+        <div class="chips"><span>bOnline</span><span>1Nebula</span><span>Dixon AI</span><span>Consulting</span><span>7 decks · 28 frames</span></div>
+      </div>
+    </div>
+
+    <div class="cf-controls">
+      <div class="cf-decks" id="cf-decks" aria-label="Case file"></div>
+      <p class="cf-blurb" id="cf-blurb"></p>
+    </div>
+
+    <div class="viewer" id="viewer-cf" tabindex="0" aria-label="Case Files carousel viewer"></div>
+    <p class="hint">Click the slide to open full size · use ← → to step through · pick a case file above</p>
+  </div>
+</section>
+
+<section class="downloads-band" id="downloads">
+  <div class="wrap">
+    <div class="download-bar">
+      <div><b>Take them with you</b><span>Every set is exported at post-ready size, in filename order.</span></div>
+      <div class="dl-links">
+        <a href="downloads/mylittleba-mobile-carousel-1080x1920.zip" download>MyLittleBA zip · 2.9 MB</a>
+        <a href="downloads/sales-assist-tiktok-1080x1920.zip" download>Sales Assist zip · 1.2 MB</a>
+        <a href="downloads/tiktok-carousels.zip" download>TikTok carousels zip · 9.4 MB</a>
+        <a href="downloads/bdp-mobile-flow-strips-750x1334.zip" download>Mobile flow strips zip · 3.4 MB</a>
+        <a href="downloads/case-files-carousels-1080x1350.zip" download>Case Files zip · 6.4 MB</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>© 2026 Iviwe Malotana · Cape Town · MyLittleBA · Sales Assist · BeDifferentPackaging · Case Files</div>
+    <div class="fl">
+      <a href="mailto:iivii.malotana@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/iviwe-malotana" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/IviweMalotana" target="_blank" rel="noopener">GitHub</a>
+      <a href="#case-files">Case files</a>
+      
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Slide viewer">
+  <div class="lb-top"><span class="who" id="lb-who"></span><span id="lb-count"></span><button class="lb-close" id="lb-close" aria-label="Close">✕</button></div>
+  <button class="nav-btn prev" id="lb-prev" aria-label="Previous slide">←</button>
+  <img class="lb-img" id="lb-img" alt="">
+  <button class="nav-btn next" id="lb-next" aria-label="Next slide">→</button>
+  <div class="lb-cap"><b id="lb-title"></b><span id="lb-sub"></span></div>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const MLBA = {
+  who: "MyLittleBA",
+  /* Narrative order: hook → the 4-step loop (sentence, questions, inline brief,
+     change pack) → the outputs (stories, code, design+prototype, priorities,
+     detail) → where it lives (repo, living baseline) → menu → CTA.
+     PNGs are rendered from assets/mylittleba/_slides.html in this order. */
+  slides: [
+    {src:"assets/mylittleba/01-cover.png", n:"01", label:"Cover", title:"Your senior BA, on tap.", sub:"One sentence in. A complete change pack out."},
+    {src:"assets/mylittleba/02-start-with-a-sentence.png", n:"02", label:"Sentence", title:"Start with a sentence.", sub:"Describe the change in chat."},
+    {src:"assets/mylittleba/03-ba-questions.png", n:"03", label:"Questions", title:"The BA asks the right questions.", sub:"One sharp question at a time."},
+    {src:"assets/mylittleba/04-answer-inline.png", n:"04", label:"Inline", title:"Answer inline.", sub:"The brief builds as you go."},
+    {src:"assets/mylittleba/05-change-pack.png", n:"05", label:"Change pack", title:"A full change pack appears in chat.", sub:"Open any output as a bubble."},
+    {src:"assets/mylittleba/06-user-stories.png", n:"06", label:"Stories", title:"User stories, ready to review.", sub:"Acceptance criteria, edge cases and evidence."},
+    {src:"assets/mylittleba/07-code-changes.png", n:"07", label:"Code", title:"Code changes, ready to implement.", sub:"Proposed files, before/after and a developer prompt."},
+    {src:"assets/mylittleba/08-design-prototype.png", n:"08", label:"Design + prototype", title:"See the new screen before it's built.", sub:"MyLittleBA designs the change — before vs proposed — and gives you a clickable prototype."},
+    {src:"assets/mylittleba/09-priorities.png", n:"09", label:"Priorities", title:"Every feature in one list.", sub:"Sort, filter, open any feature."},
+    {src:"assets/mylittleba/10-change-detail.png", n:"10", label:"Popup", title:"All the detail in one popup.", sub:"Outputs, PR, QA checks and priority."},
+    {src:"assets/mylittleba/11-workspace-repo.png", n:"11", label:"Workspace", title:"One workspace. One repo.", sub:"Connect GitHub in Settings."},
+    {src:"assets/mylittleba/12-sync-baseline.png", n:"12", label:"Baseline", title:"Sync a living baseline.", sub:"Code, design, UMLs, stories, tests, release notes, bugs."},
+    {src:"assets/mylittleba/13-menu.png", n:"13", label:"Menu", title:"Your workspace in your pocket.", sub:"New feature, history and settings in one menu."},
+    {src:"assets/mylittleba/14-cta.png", n:"14", label:"CTA", title:"Meet your new senior BA.", sub:"Discovery, brief, 13 outputs, build & verify and launch readiness — in one workspace.", link:"mylittleba.bedifferentpackaging.com"}
+  ]
+};
+
+const SA = {
+  who: "Sales Assist",
+  slides: [
+    {src:"assets/sales-assist/01-landing.png", n:"01", label:"Landing", title:"Know what to say next on a sales call.", sub:"Live sales coaching that listens to the call, answers from your own files, and shows you the line while the client is still talking."},
+    {src:"assets/sales-assist/02-register.png", n:"02", label:"Workspace", title:"Create your workspace.", sub:"14 days free, 60 coached minutes, no card. You are the owner."},
+    {src:"assets/sales-assist/03-dashboard.png", n:"03", label:"Dashboard", title:"Good to see you, Ada.", sub:"Calls coached, company files and your playbook in one view. Start a call and the next line appears as the client speaks."},
+    {src:"assets/sales-assist/04-live-coaching.png", n:"04", label:"Live call", title:"Start a call.", sub:"The call room: permission check, live listening state, transcript, and typed client lines when the mic isn't available."},
+    {src:"assets/sales-assist/05-suggested-lines.png", n:"05", label:"The answer", title:"The price objection, answered live.", sub:"Client: “The price is higher than we budgeted.” One grounded line comes back: “Compared with what? And what would it need to be worth for you?”"},
+    {src:"assets/sales-assist/06-calls.png", n:"06", label:"Calls + Q&A", title:"Every call and customer question.", sub:"Each coached call and each Q&A kept in one list, with the answers you were given."},
+    {src:"assets/sales-assist/07-call-recap.png", n:"07", label:"Recap", title:"The whole call, with the cues.", sub:"Transcript line, then the cue the rep was given and the reasoning behind it. Download the transcript or delete it."},
+    {src:"assets/sales-assist/08-company-files.png", n:"08", label:"Documents", title:"Your files are the source of truth.", sub:"PDF, DOCX, TXT, Markdown, CSV, JSON or HTML up to 12 MB. Text is extracted and indexed; the original file is not stored."},
+    {src:"assets/sales-assist/09-playbook.png", n:"09", label:"Playbook", title:"How you want to be coached.", sub:"Discovery, objections, closing — in the words you actually use. The first draft is a starting point; replace it with your own."}
+  ]
+};
+
+/* The Case Files — resume projects, 4 slides each, 1080 × 1350.
+   Images live in assets/case-files/ (copied from cv/carousels-v3/cards). */
+const CASE_FILES = [
+  {id:"01", slug:"direct-debit", name:"Direct Debit", tag:"bOnline · payments", note:"Recovered 6 hrs a week by replacing manual failed-payment chasing with an automated failure-management system.",
+   hooks:[
+    ["Still chasing failed payments?", "The problem — failed Direct Debits, chased and submitted by hand."],
+    ["The manual way", "A payment fails → someone checks the dashboard → chases it by hand → submits payment manually → reconciles the books by hand. 6 hrs a week lost; one missed payment = a wrong ledger."],
+    ["Then I built the system.", "Payment fails → the system catches it → rules decide retry, hold or escalate → matches invoice, date + customer → alerts and a live dashboard. Payment APIs, webhooks, bank rails, dashboards."],
+    ["6 hrs back every week", "Manual chasing and manual submission are out of the routine. Every payment gets a retry and an audit trail."]
+   ]},
+  {id:"02", slug:"billing-engine", name:"Billing engine", tag:"bOnline · revenue ops", note:"Scaled billing capacity 7× without adding headcount — 4 billing days became a 28-day engine.",
+   hooks:[
+    ["Billing day is a bottleneck?", "The problem — all customers billed on 4 fixed days, thousands hitting the queue at once."],
+    ["The manual way", "All customers billed on 4 fixed days → thousands hit the queue at once → finance works late to catch up → wrong charges create disputes → disputes become refunds. Billing was scaling by headcount, not by system."],
+    ["Then I rebuilt the engine.", "Customers spread across the month → each joins the next billing day → billing runs automatically every day → checks and controls catch errors. Billing rules, automation, process map, ledger controls."],
+    ["7× billing capacity", "With no new headcount. 4 billing days became a 28-day engine; backlog and disputes went down."]
+   ]},
+  {id:"03", slug:"fraud-checks", name:"Fraud & identity checks", tag:"bOnline · risk", note:"Built the company's first fraud and governance frameworks — 303% increase in fraud detection.",
+   hooks:[
+    ["Risky customers got in unchecked?", "The problem — no checks before activation."],
+    ["The manual way: nothing.", "No checks before activation. Risky customers got in before anyone checked."],
+    ["Then I built the check.", "Sign-up + device + business signals → risk score and identity check → high risk: pause and review → audit trail + customer message → fraud team and dashboards. Risk scoring, identity checks, CRM, data warehouse, dashboards."],
+    ["303% more fraud detected", "0 privacy breaches. 6 new revenue streams unlocked. Partner block risk avoided."]
+   ]},
+  {id:"04", slug:"hr-ats-platform", name:"HR & ATS platform", tag:"1Nebula · hiring", note:"Replaced a third-party hiring tool with an owned platform in 6 months — 3 phases, 12 agile sprints.",
+   hooks:[
+    ["HR can't edit a job post?", "The problem — managing talent around someone else's system."],
+    ["The manual way", "HR needs a new job post → raises a ticket with the vendor → waits for edit and approval → applications tracked in email → reporting built in Excel. Managing talent around someone else's system."],
+    ["So I built our own.", "Job board — HR edits instantly → applicant tracking, apply to hire → auto emails and interview steps → live hiring dashboard. C# .NET, Blazor, Azure, Power BI, REST APIs."],
+    ["6 months to an owned platform", "From vendor dependency to our own. Replaced a third-party hiring tool across 3 phases and 12 agile sprints."]
+   ]},
+  {id:"05", slug:"ai-support", name:"Support assistant", tag:"bOnline · customer support", note:"Led the support assistant build with a team of five to a 60% resolution rate, and shipped an automated receptionist for inbound calls.",
+   hooks:[
+    ["Same questions, again?", "The problem — repeat support questions and slow replies."],
+    ["The manual way", "Customer emails or calls → agent searches old docs and chats → customer waits days for a reply → same questions come back. The knowledge existed; friction hid it."],
+    ["Then I built the assistant.", "Live chat + support assistant → answers pulled from one knowledge base → a human steps in only when needed → dashboard shows gaps and resolution rates. Live chat, support assistant, knowledge base, dashboards."],
+    ["60% resolved without an agent", "Led the build with a team of five, then shipped an automated receptionist that answers inbound customer calls."]
+   ]},
+  {id:"06", slug:"year-end-accounts", name:"Year-End Accounts", tag:"consulting · UK accountancy", note:"One upload in, accounts, tax, PDF and validating iXBRL out — 86 engine tests, 59 service tests.",
+   hooks:[
+    ["Year-end across five tabs?", "The problem — accounts, tax and iXBRL assembled by hand."],
+    ["The manual way", "Trial balance exported to a spreadsheet → accounts typed into a template → tax calculated separately → iXBRL tagged by hand → PDF assembled, then sent for signature. One trial balance, five handoffs, numbers that can disagree."],
+    ["Then I built one workspace.", "Upload trial balance (CSV or Xero) → unmapped accounts surfaced, never guessed → accounts and corporation tax from one profit figure → PDF and validating iXBRL produced together → sent for signature, status tracked. Next.js, TypeScript, Python, FastAPI, PostgreSQL, Arelle iXBRL."],
+    ["1 upload → accounts, tax, PDF + iXBRL", "86 engine tests. 59 service tests. iXBRL validates against the real FRC 2026 taxonomy with no errors or warnings."]
+   ]},
+  {id:"07", slug:"emerald-path", name:"Emerald Path", tag:"Dixon AI · platform", note:"Shipped a multi-tenant accounting platform end to end in 3 months — 40 feature streams, 4 integrations.",
+   hooks:[
+    ["A brief that changes every week?", "The problem — a founder-led brief with no fixed spec."],
+    ["The manual way", "Founder-led brief keeps moving → specs rewritten by hand → onboarding, books, tax and filing all separate → every page change waits on a developer. No fixed spec, 40 feature streams, one product hire."],
+    ["So I shipped Emerald Path.", "Onboarding, sign-up to first client → bookkeeping with suggested entries → statutory and tax output, filing hand-off → no-code page builder: draft, publish, version → every figure traced back to its source. Next.js, TypeScript, PostgreSQL, Xero, Sage, Companies House, IRIS."],
+    ["3 months, blank page to production", "40 concurrent feature streams sequenced. 4 external integrations designed. 3-layer tenant isolation, WAF and audit logging."]
+   ]}
+];
+
+const BDP_BRANDS = [
+  {id:"earthy-terra", name:"Terra", dot:"#7a8450", blurb:"Earthy olive &amp; cream apothecary — Valentina 30ml serum + Chie 50g jar."},
+  {id:"vibrant-cake", name:"Cake", dot:"#ef5d8f", blurb:"Vibrant pink &amp; lime, playful — Iris 30ml serum + Ines 50g jar."},
+  {id:"pastel-elora", name:"Elora", dot:"#8b7fe0", blurb:"Pastel lavender &amp; cobalt — Saho 30ml serum + Hisa 50g jar."},
+  {id:"coral-melabody", name:"Melabody", dot:"#ef7c63", blurb:"Warm coral &amp; burgundy — Saho 30ml serum + Hisa 50g jar."},
+  {id:"luxury-noir", name:"Noir", dot:"#c9a54a", blurb:"Luxury black &amp; gold — the fifth brand through Help Me Build."}
+];
+
+const TT_STEPS = [
+  ["01-hook","How this brand was created","The finished serum + jar"],
+  ["02-prompt","The brief","The client's prompt, in their own words"],
+  ["03-reference","Reference upload","The reference photo that sets the direction"],
+  ["04-picks","Product picks","Catalogue picks for the serum and the jar"],
+  ["05-customisation","Customisation","Body, lid, finish and single-colour print confirmed"],
+  ["06-preview","Brand preview","The generated brand render"],
+  ["07-cart","Cart","Preview, colours and MOQ"],
+  ["08-checkout","Checkout review","The final order review"]
+];
+
+const MB_STEPS = [
+  ["00-create-brand", b => "Create " + b, b => "How " + b + " gets made"],
+  ["00-prompt", () => "Prompt submitted", () => "The prompt goes in"],
+  ["01-brief-and-reference", () => "Concept upload", () => "Brief and reference photo attached"],
+  ["02-picks", () => "Product picks", () => "Products chosen from the catalogue"],
+  ["03-customisation", () => "Customisation", () => "Body, lid, finish and print"],
+  ["04-preview", () => "Brand preview", () => "The brand comes back as a render"],
+  ["05-cart", () => "Cart", () => "Generated image and colour spec"],
+  ["06-checkout-review", () => "Checkout review", () => "The order is reviewed before payment"]
+];
+
+/* ============================================================
+   STATE + RENDER
+   ============================================================ */
+const state = {
+  mlba:{i:0},
+  sa:{i:0},
+  bdp:{brand:0, mode:"tiktok", i:0},
+  cf:{deck:0, i:0}
+};
+const VIEWER_IDS = {mlba:"viewer-mlba", sa:"viewer-sa", bdp:"viewer-bdp", cf:"viewer-cf"};
+const CF_ASPECTS = ["problem","manual-way","what-i-built","result"];
+
+function cfSlides(){
+  const d = CASE_FILES[state.cf.deck];
+  return d.hooks.map(([title,sub],k) => ({
+    src:`assets/case-files/${d.id}-${d.slug}-${CF_ASPECTS[k]}.png`,
+    n:String(k+1).padStart(2,"0"),
+    label:["Problem","Manual way","What I built","The number"][k],
+    title, sub
+  }));
+}
+
+function bdpSlides(){
+  const b = BDP_BRANDS[state.bdp.brand];
+  const mode = state.bdp.mode;
+  if(mode === "tiktok"){
+    return TT_STEPS.map(([file,title,sub],k) => ({
+      src:`assets/bdp-tiktok/${b.id}/${file}.png`,
+      n:String(k+1).padStart(2,"0"),
+      label:title,
+      title, sub
+    }));
+  }
+  return MB_STEPS.map(([file,title,sub],k) => ({
+    src:`assets/bdp-mobile/${b.id}/${file}.png`,
+    n:String(k+1).padStart(2,"0"),
+    label:title(b.name),
+    title:title(b.name),
+    sub:sub(b.name)
+  }));
+}
+
+function slidesFor(key){
+  if(key === "mlba") return MLBA.slides;
+  if(key === "sa") return SA.slides;
+  if(key === "cf") return cfSlides();
+  return bdpSlides();
+}
+function whoFor(key){
+  if(key === "mlba") return "MyLittleBA";
+  if(key === "sa") return "Sales Assist · whatsmynextline";
+  if(key === "cf"){
+    const d = CASE_FILES[state.cf.deck];
+    return "The Case Files · " + d.id + " " + d.name + " · " + d.tag;
+  }
+  const b = BDP_BRANDS[state.bdp.brand];
+  return "BeDifferentPackaging · " + b.name + " · " + (state.bdp.mode === "tiktok" ? "TikTok carousel" : "Mobile flow strip");
+}
+
+/* build viewer skeleton once per viewer */
+function buildViewer(root, key){
+  root.innerHTML = `
+    <div class="stage-wrap">
+      <button class="nav-btn prev" aria-label="Previous slide">←</button>
+      <div class="slide-frame" title="Open full size"><img alt=""></div>
+      <button class="nav-btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="side">
+      <div class="count"><span class="cur">01</span><small>/ <span class="tot">00</span></small></div>
+      <h3 class="cap-title"></h3>
+      <p class="cap-sub"></p>
+      <button class="open-btn" type="button">Open full size ↗</button>
+      <div class="side-note"></div>
+    </div>
+    <div class="strip" role="tablist" aria-label="Slides"></div>`;
+  const q = s => root.querySelector(s);
+  root._key = key;
+  root._q = q;
+
+  q(".prev").addEventListener("click", () => step(key,-1));
+  q(".next").addEventListener("click", () => step(key,1));
+  q(".slide-frame").addEventListener("click", () => openLb(key, idxOf(key)));
+  q(".open-btn").addEventListener("click", () => openLb(key, idxOf(key)));
+  root.addEventListener("pointerdown", () => { activeViewer = key; });
+  root.addEventListener("focusin", () => { activeViewer = key; });
+  root.addEventListener("mouseenter", () => { activeViewer = key; });
+}
+
+function idxOf(key){ return state[key].i; }
+function setIdx(key,i,fromThumb){
+  const n = slidesFor(key).length;
+  state[key].i = (i + n) % n;
+  renderViewer(key, fromThumb);
+}
+
+let activeViewer = "mlba";
+
+function renderViewer(key, keepStrip){
+  const root = document.getElementById(VIEWER_IDS[key]);
+  if(!root || !root._q) return;
+  const q = root._q;
+  const slides = slidesFor(key);
+  const i = idxOf(key);
+  const s = slides[i];
+
+  /* stage image — set synchronously so the picture, counter, caption and
+     highlighted thumbnail can never drift apart when clicking fast */
+  const frame = q(".slide-frame");
+  const img = frame.querySelector("img");
+  img.src = s.src;
+  img.alt = s.title + " — " + s.sub;
+  frame.classList.remove("swap");
+
+  q(".cur").textContent = s.n;
+  q(".tot").textContent = String(slides.length).padStart(2,"0");
+  q(".cap-title").textContent = s.title;
+  q(".cap-sub").textContent = s.sub;
+  q(".side-note").innerHTML = key === "mlba"
+    ? "Mobile web walkthrough · 1080 × 1920 PNG<br>14 frames · hook → loop → outputs (design = prototype) → repo → CTA"
+    : key === "sa"
+      ? "whatsmynextline · TikTok carousel · 1080 × 1920 PNG<br>9 slides · filename order"
+      : key === "cf"
+      ? `The Case Files · ${CASE_FILES[state.cf.deck].id} ${CASE_FILES[state.cf.deck].name} · 1080 × 1350 PNG<br>4 frames · problem → manual way → build → number`
+      : `${whoFor(key)}<br>` + (state.bdp.mode === "tiktok"
+          ? "8 slides · 1080 × 1920 PNG · post in filename order"
+          : "8 screens · 750 × 1334 PNG · the flow strip behind the TikTok cut");
+
+  /* thumbnails — rebuild when the slide set changes (BDP brand/mode) */
+  const strip = q(".strip");
+  const sig = key + "|" + slides.length + "|" + slides[0].src;
+  if(strip.dataset.sig !== sig){
+    strip.dataset.sig = sig;
+    strip.innerHTML = slides.map((sl,k) =>
+      `<button class="thumb" type="button" data-k="${k}" aria-label="Slide ${sl.n}: ${sl.title}"><img src="${sl.src}" alt="" loading="lazy"><span class="tn">${sl.n}</span></button>`
+    ).join("");
+    strip.querySelectorAll(".thumb").forEach(t => {
+      t.addEventListener("click", () => setIdx(key, parseInt(t.dataset.k,10), true));
+    });
+  }
+  strip.querySelectorAll(".thumb").forEach((t,k) => {
+    t.classList.toggle("on", k === i);
+    t.setAttribute("aria-current", k === i ? "true" : "false");
+  });
+  const on = strip.querySelector(".thumb.on");
+  if(on && !keepStrip){
+    const target = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
+    strip.scrollTo({left: Math.max(0, target), behavior:"smooth"});
+  }
+
+  /* preload neighbours */
+  const next = slides[(i+1) % slides.length], prev = slides[(i-1+slides.length) % slides.length];
+  new Image().src = next.src; new Image().src = prev.src;
+}
+
+function step(key,d){
+  setIdx(key, idxOf(key) + d);
+}
+
+/* ============================================================
+   BDP controls
+   ============================================================ */
+const brandsEl = document.getElementById("brands");
+const blurbs = [
+  "Earthy olive &amp; cream apothecary — Valentina 30ml serum + Chie 50g jar.",
+  "Vibrant pink &amp; lime, playful — Iris 30ml serum + Ines 50g jar.",
+  "Pastel lavender &amp; cobalt — Saho 30ml serum + Hisa 50g jar.",
+  "Warm coral &amp; burgundy — Saho 30ml serum + Hisa 50g jar.",
+  "Luxury black &amp; gold — the fifth brand through Help Me Build."
+];
+brandsEl.innerHTML = BDP_BRANDS.map((b,k) =>
+  `<button class="brand-chip${k===0?' on':''}" type="button" data-k="${k}"><i style="background:${b.dot}"></i>${b.name}</button>`
+).join("");
+
+function renderBrands(){
+  brandsEl.querySelectorAll(".brand-chip").forEach((el,k) => el.classList.toggle("on", k === state.bdp.brand));
+  document.getElementById("brand-blurb").innerHTML = `<b>Brand ${String(state.bdp.brand+1).padStart(2,"0")} / 05 · ${BDP_BRANDS[state.bdp.brand].name}</b> — ${blurbs[state.bdp.brand]}`;
+}
+brandsEl.addEventListener("click", e => {
+  const btn = e.target.closest(".brand-chip");
+  if(!btn) return;
+  state.bdp.brand = parseInt(btn.dataset.k,10);
+  state.bdp.i = 0;
+  renderBrands();
+  renderViewer("bdp");
+});
+
+/* Case Files deck picker */
+const cfDecksEl = document.getElementById("cf-decks");
+cfDecksEl.innerHTML = CASE_FILES.map((d,k) =>
+  `<button class="cf-chip${k===0?' on':''}" type="button" data-k="${k}"><b>${d.id}</b>${d.name}</button>`
+).join("");
+function renderCfDecks(){
+  cfDecksEl.querySelectorAll(".cf-chip").forEach((el,k) => el.classList.toggle("on", k === state.cf.deck));
+  const d = CASE_FILES[state.cf.deck];
+  document.getElementById("cf-blurb").innerHTML = `<b>Case file ${d.id} · ${d.name}</b> — ${d.tag}. ${d.note}`;
+}
+cfDecksEl.addEventListener("click", e => {
+  const btn = e.target.closest(".cf-chip");
+  if(!btn) return;
+  state.cf.deck = parseInt(btn.dataset.k,10);
+  state.cf.i = 0;
+  renderCfDecks();
+  renderViewer("cf");
+});
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    if(tab.dataset.mode === state.bdp.mode) return;
+    state.bdp.mode = tab.dataset.mode;
+    state.bdp.i = 0;
+    document.querySelectorAll(".tab").forEach(t => {
+      const on = t === tab;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.getElementById("bdp-hint").textContent = state.bdp.mode === "tiktok"
+      ? "Click the slide to open full size · use ← → to step through · 8 slides per brand, posted in filename order"
+      : "The 750 × 1334 mobile flow strip behind each brand — 8 screens per brand, left to right";
+    renderViewer("bdp");
+  });
+});
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+const lb = document.getElementById("lb");
+let lbState = null;
+
+function openLb(key,i){
+  lbState = {key, i};
+  renderLb();
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("lb-close").focus();
+}
+function closeLb(){
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+  lbState = null;
+}
+function renderLb(){
+  if(!lbState) return;
+  const slides = slidesFor(lbState.key);
+  const i = ((lbState.i % slides.length) + slides.length) % slides.length;
+  lbState.i = i;
+  const s = slides[i];
+  const img = document.getElementById("lb-img");
+  img.src = s.src; img.alt = s.title + " — " + s.sub;
+  document.getElementById("lb-who").textContent = whoFor(lbState.key);
+  document.getElementById("lb-count").textContent = s.n + " / " + String(slides.length).padStart(2,"0");
+  document.getElementById("lb-title").textContent = s.title;
+  document.getElementById("lb-sub").textContent = s.sub;
+}
+document.getElementById("lb-close").addEventListener("click", closeLb);
+document.getElementById("lb-prev").addEventListener("click", e => { e.stopPropagation(); lbState.i--; renderLb(); });
+document.getElementById("lb-next").addEventListener("click", e => { e.stopPropagation(); lbState.i++; renderLb(); });
+lb.addEventListener("click", e => { if(e.target === lb) closeLb(); });
+
+/* keyboard: lightbox first, otherwise the viewer nearest the middle of the screen */
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && lbState){ closeLb(); return; }
+  if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  const d = e.key === "ArrowRight" ? 1 : -1;
+  if(lbState){ lbState.i += d; renderLb(); e.preventDefault(); return; }
+  if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const mid = window.innerHeight / 2;
+  let best = activeViewer, bestDist = Infinity;
+  const activeEl = document.getElementById(VIEWER_IDS[activeViewer]);
+  const ar = activeEl ? activeEl.getBoundingClientRect() : null;
+  const activeVisible = ar && ar.bottom > 70 && ar.top < window.innerHeight - 20;
+  if(!activeVisible){
+    ["mlba","sa","bdp","cf"].forEach(key => {
+      const el = document.getElementById(VIEWER_IDS[key]);
+      if(!el) return;
+      const r = el.getBoundingClientRect();
+      const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+      if(dist < bestDist){ bestDist = dist; best = key; }
+    });
+  }
+  step(best, d);
+  e.preventDefault();
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+buildViewer(document.getElementById("viewer-mlba"), "mlba");
+buildViewer(document.getElementById("viewer-sa"), "sa");
+buildViewer(document.getElementById("viewer-bdp"), "bdp");
+buildViewer(document.getElementById("viewer-cf"), "cf");
+renderBrands();
+renderCfDecks();
+renderViewer("mlba");
+renderViewer("sa");
+renderViewer("bdp");
+renderViewer("cf");
+</script>
+</body>
+</html>
