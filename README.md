@@ -1,25 +1,27 @@
 # The Carousel Shelf — display page for the new product carousels
 
+**Published workbook:** https://iviwemalotana.github.io/carousel-workbook/ (GitHub Pages, from the public repo `IviweMalotana/carousel-workbook`). The deployed copy is generated from this folder; its header/footer links to `../cv/...` were pointed at `#downloads` / removed because the CV pages are not in that repo. Re-publish by copying this folder into a clone of the repo, re-applying those two link tweaks, committing and pushing to `main`.
+
 `showcase/index.html` — open in a browser. One page, four collections, 131 frames, all assets + fonts copied into `showcase/` so the page is fully self-contained and loads offline.
 
 ## What is on the page
 
 **01 · MyLittleBA** — 14-slide mobile walkthrough, 1080 × 1920 PNG.
-Source: `C:\Users\Administrator\Desktop\mylittleba-mobile-carousel-1080x1920\` (left untouched). The display set was **reordered into a value-first narrative, given a design/prototype output slide, and re-rendered** from `assets/mylittleba/_slides.html` (same copy + raw phone screenshots; every slide's baked-in number updated so it matches the page counter and the zip):
+Source: `C:\Users\Administrator\Desktop\mylittleba-mobile-carousel-1080x1920\` (left untouched). The display set is rendered from `assets/mylittleba/_slides.html` (same copy + raw phone screenshots; every slide's baked-in number matches the page counter and the zip). **v4 order: "Meet your new senior BA." opens the deck as slide 01; the old cover becomes 02 and the rest shift by one.**
 
 | # | Slide | # | Slide |
 |---|---|---|---|
-| 01 | Cover — Your senior BA, on tap. | 08 | **See the new screen before it's built.** The proposed Welcome back / gift-note screen shown big and complete in a tall screen frame (all writing outside the screen), with "Click through it before a developer writes code." + "▶ Try the prototype" pill underneath |
-| 02 | Start with a sentence. | 09 | Every feature in one list (Priorities) |
-| 03 | The BA asks the right questions. | 10 | All the detail in one popup (change detail) |
-| 04 | Answer inline. | 11 | One workspace. One repo. (GitHub settings) |
-| 05 | A full change pack appears in chat. | 12 | Sync a living baseline. |
-| 06 | User stories, ready to review. | 13 | Your workspace in your pocket (menu) |
-| 07 | Code changes, ready to implement. | 14 | Meet your new senior BA (CTA) |
+| 01 | **Meet your new senior BA.** (cover / CTA with URL + outcome pills) | 08 | Code changes, ready to implement. |
+| 02 | Your senior BA, on tap. | 09 | **See the new screen before it's built.** The proposed Welcome back / gift-note screen inside the same black phone frame as every other slide (`design-screen-phone.png`), headline + one-line subline above it |
+| 03 | Start with a sentence. | 10 | Every feature in one list (Priorities) |
+| 04 | The BA asks the right questions. | 11 | All the detail in one popup (change detail) |
+| 05 | Answer inline. | 12 | One workspace. One repo. (GitHub settings) |
+| 06 | A full change pack appears in chat. | 13 | Sync a living baseline. |
+| 07 | User stories, ready to review. | 14 | Your workspace in your pocket (menu) |
 
-Narrative: hook → the 4-step loop (sentence → questions → inline brief → change pack) → the outputs (stories, code, **design changes + clickable prototype**, priorities, detail) → where it lives (repo, living baseline) → menu → CTA.
+Narrative: CTA cover → hook → the 4-step loop (sentence → questions → inline brief → change pack) → the outputs (stories, code, **design + clickable prototype**, priorities, detail) → where it lives (repo, living baseline) → menu.
 
-Slide 08 art: `assets/mylittleba/design-screen-raw.png` is a tight crop of the proposed screen itself (purple surround + cream "Welcome back!" card with the new Gift note field) from `Desktop/mylittleba-carousel-raw/output-design.png`. It is shown large in a tall rounded screen frame so the whole app screen is visible; headline, subline, closing line and the "Try the prototype" pill all sit outside the frame. The slide is **benefit-led** — no explanatory notes or output-chip list. Fact source: `mylittleba/docs/PROTOTYPES.md` — every request gets one self-contained, sandboxed, clickable HTML prototype alongside the diagrams; "Design changes — 3 screens · design system unchanged" is in `mylittleba-example-screenshots/04-outputs-dialog.png`.
+Slide 09 art: `assets/mylittleba/design-screen-phone.png` is built from `design-screen-raw.png` (a tight crop of the proposed screen: purple surround + cream "Welcome back!" card with the new Gift note field, from `Desktop/mylittleba-carousel-raw/output-design.png`), padded with the same purple (#3d2241) to a 712 × 1540 full-bleed phone screen so it sits inside the standard black `.phone` frame like every other slide. Fact source: `mylittleba/docs/PROTOTYPES.md` — every request gets one self-contained, sandboxed, clickable HTML prototype alongside the diagrams.
 
 **02 · Sales Assist (whatsmynextline)** — 9-slide TikTok carousel, 1080 × 1920 PNG.
 Source: `C:\Users\Administrator\Documents\GitHub\sales-assist\.shots\tiktok\` → copied to `assets/sales-assist/`. Captions written from the screens themselves.
